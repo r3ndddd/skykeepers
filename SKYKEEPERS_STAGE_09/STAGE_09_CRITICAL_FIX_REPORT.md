@@ -32,4 +32,4 @@
 
 До изменений сохранена версия 7 тестового Place и создан `CRITICAL_FIX_BASE_768661b.zip` (SHA-256 `1CD862B5E3AD816D6347C6DC2CEC22B9E1AC3EF1AA73EE6C6380705C42A039B8`). Исходный локальный `SKYKEEPERS_STAGE_09.rbxl`: `397FBF0B4AE493FE71F85600346AE801F316A2ABFB1C4B533AC290BAE09512C3`; Stage08 Place: `B4F9BE7F619DEB63360CDC5B79EEE4E7508EE7E2C80CAA626736E32D6D15D16B`; после работы эти хеши совпадают с исходными. Версия 8 — отдельная сохранённая тестовая Experience, без публикации основной игры.
 
-Draft PR: будет добавлен после создания.
+Draft PR: https://github.com/r3ndddd/skykeepers/pull/1

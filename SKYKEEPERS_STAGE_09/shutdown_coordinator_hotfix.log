@@ -1,0 +1,27 @@
+PASS A removal completes before shutdown
+TRACE case=A removal completes before shutdown profile=test-1 initial=0/0 state=RELEASED revision=- cloudRevision=0 owner=owner-1 lock=false cloud=0/0 writes=2 events=CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED,SHUTDOWN_STARTED:PENDING,SHUTDOWN_COMPLETED:SUCCEEDED
+PASS B shutdown waits already running removal
+TRACE case=B shutdown waits already running removal profile=test-1 initial=0/0 state=RELEASED revision=- cloudRevision=0 owner=owner-1 lock=false cloud=0/0 writes=2 events=CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,SHUTDOWN_STARTED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED,SHUTDOWN_COMPLETED:SUCCEEDED
+PASS C removal joins shutdown request
+TRACE case=C removal joins shutdown request profile=test-1 initial=0/0 state=RELEASED revision=- cloudRevision=0 owner=owner-1 lock=false cloud=0/0 writes=2 events=SHUTDOWN_STARTED:PENDING,CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,CLOSE_JOINED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED,SHUTDOWN_COMPLETED:SUCCEEDED
+PASS D autosave followed by final snapshot
+TRACE case=D autosave followed by final snapshot profile=test-1 initial=0/0 state=RELEASED revision=- cloudRevision=1 owner=owner-1 lock=false cloud=1/0 writes=3 events=CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED
+PASS E duplicate close joins once
+TRACE case=E duplicate close joins once profile=test-1 initial=0/0 state=RELEASED revision=- cloudRevision=0 owner=owner-1 lock=false cloud=0/0 writes=2 events=CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,CLOSE_JOINED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED
+PASS F delayed update tracked
+TRACE case=F delayed update tracked profile=test-1 initial=0/0 state=RELEASED revision=- cloudRevision=0 owner=owner-1 lock=false cloud=0/0 writes=2 events=CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED
+PASS G write errors remain failures
+TRACE case=G write errors remain failures profile=test-1 initial=0/0 state=BLOCKED revision=0 cloudRevision=0 owner=owner-1 lock=true cloud=0/0 writes=1 events=CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,FINAL_SAVE_FAILED:FAILED_OR_UNCERTAIN
+PASS H lost acknowledgement is not success
+TRACE case=H lost acknowledgement is not success profile=test-1 initial=0/0 state=BLOCKED revision=1 cloudRevision=1 owner=owner-1 lock=false cloud=1/0 writes=2 events=CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,FINAL_SAVE_FAILED:FAILED_OR_UNCERTAIN
+PASS I sale before closing is saved together
+TRACE case=I sale before closing is saved together profile=test-1 initial=0/0 state=RELEASED revision=- cloudRevision=2 owner=owner-1 lock=false cloud=0/5 writes=2 events=CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED
+PASS J sale after close start rejected
+TRACE case=J sale after close start rejected profile=test-1 initial=0/0 state=RELEASED revision=- cloudRevision=1 owner=owner-1 lock=false cloud=1/0 writes=2 events=CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED
+PASS K multiple players close independently
+TRACE case=K multiple players close independently profile=test-1 initial=0/0 state=RELEASED revision=- cloudRevision=1 owner=owner-1 lock=false cloud=1/0 writes=4 events=SHUTDOWN_STARTED:PENDING,CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED,CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED,SHUTDOWN_COMPLETED:SUCCEEDED
+TRACE case=K multiple players close independently profile=test-2 initial=0/0 state=RELEASED revision=- cloudRevision=0 owner=owner-2 lock=false cloud=0/0 writes=4 events=SHUTDOWN_STARTED:PENDING,CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED,CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED,SHUTDOWN_COMPLETED:SUCCEEDED
+PASS L deadline reports uncertain
+TRACE case=L deadline reports uncertain profile=test-1 initial=0/0 state=CLOSING revision=0 cloudRevision=0 owner=owner-1 lock=true cloud=0/0 writes=1 events=CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,SHUTDOWN_STARTED:PENDING,SHUTDOWN_TIMEOUT:TIMEOUT_UNCERTAIN
+PASS stale revision is rejected
+TOTAL 13 PASS 13 FAIL 0

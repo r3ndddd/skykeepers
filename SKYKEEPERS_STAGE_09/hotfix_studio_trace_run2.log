@@ -1,0 +1,11 @@
+[SK09_SHUTDOWN] run=d7df5c5b-f7a6-4512-a3b2-6807f884dff6 event=PROFILE_LOAD_STARTED profile=ca3198be-b3a6-49ad-b957-4a6d1ea4f828 revision=- owner=ca3198be-b3a6-49ad-b957-4a6d1ea4f828 reason=load status=PENDING time=3423.618
+[SK09_SHUTDOWN] run=d7df5c5b-f7a6-4512-a3b2-6807f884dff6 event=PROFILE_LOAD_SUCCEEDED profile=ca3198be-b3a6-49ad-b957-4a6d1ea4f828 revision=2 owner=ca3198be-b3a6-49ad-b957-4a6d1ea4f828 reason=load status=SUCCEEDED time=3424.770
+[SK09_SHUTDOWN] run=d7df5c5b-f7a6-4512-a3b2-6807f884dff6 event=PROFILE_DIRTY profile=ca3198be-b3a6-49ad-b957-4a6d1ea4f828 revision=3 owner=ca3198be-b3a6-49ad-b957-4a6d1ea4f828 reason=gather status=LOCAL_ONLY time=3458.600
+[SK09_SHUTDOWN] run=d7df5c5b-f7a6-4512-a3b2-6807f884dff6 event=PROFILE_DIRTY profile=ca3198be-b3a6-49ad-b957-4a6d1ea4f828 revision=4 owner=ca3198be-b3a6-49ad-b957-4a6d1ea4f828 reason=gather status=LOCAL_ONLY time=3494.049
+[SK09_SHUTDOWN] run=d7df5c5b-f7a6-4512-a3b2-6807f884dff6 event=PROFILE_DIRTY profile=ca3198be-b3a6-49ad-b957-4a6d1ea4f828 revision=5 owner=ca3198be-b3a6-49ad-b957-4a6d1ea4f828 reason=sale status=LOCAL_ONLY time=3543.330
+[SK09_SHUTDOWN] run=d7df5c5b-f7a6-4512-a3b2-6807f884dff6 event=CLOSE_REQUESTED profile=1 revision=5 owner=ca3198be-b3a6-49ad-b957-4a6d1ea4f828 reason=PlayerRemoving status=PENDING time=3548.370
+[SK09_SHUTDOWN] run=d7df5c5b-f7a6-4512-a3b2-6807f884dff6 event=FINAL_SAVE_STARTED profile=1 revision=5 owner=ca3198be-b3a6-49ad-b957-4a6d1ea4f828 reason=PlayerRemoving status=PENDING time=3548.370
+[SK09_SHUTDOWN] run=d7df5c5b-f7a6-4512-a3b2-6807f884dff6 event=SHUTDOWN_STARTED profile=0 revision=- owner=- reason=server status=PENDING time=3548.370
+[SK09_SHUTDOWN] run=d7df5c5b-f7a6-4512-a3b2-6807f884dff6 event=FINAL_SAVE_SUCCEEDED profile=1 revision=5 owner=ca3198be-b3a6-49ad-b957-4a6d1ea4f828 reason=PlayerRemoving status=SUCCEEDED time=3549.246
+[SK09_SHUTDOWN] run=d7df5c5b-f7a6-4512-a3b2-6807f884dff6 event=LOCK_RELEASED profile=1 revision=5 owner=ca3198be-b3a6-49ad-b957-4a6d1ea4f828 reason=PlayerRemoving status=SUCCEEDED time=3549.246
+[SK09_SHUTDOWN] run=d7df5c5b-f7a6-4512-a3b2-6807f884dff6 event=SHUTDOWN_COMPLETED profile=0 revision=- owner=- reason=server status=SUCCEEDED time=3549.264

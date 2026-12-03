@@ -1,0 +1,10 @@
+2026-12-03 | CLI against the original stage files, not a full cloud integration suite
+Stage 0.4: 51 PASS / 0 FAIL; stage04.log.
+Stage 0.6 negative: 17 PASS / 0 FAIL; stage06_negative.log.
+Stage 0.6 structure CLI: exit 1, workspace absent in CLI; stage06_structure.log. Same structure script run in Roblox Studio Server: 12 PASS / 0 FAIL.
+Stage 0.7: 23 PASS / 0 FAIL; stage07.log.
+Stage 0.8 economy: 22 PASS / 0 FAIL; stage08_economy.log.
+Stage 0.9 integrated mock: 17 PASS / 0 FAIL; stage09_integrated.log.
+Stage 0.9 failure mock: 29 PASS / 0 FAIL; stage09_failure.log.
+Current cloud ResourceCatalog inspection: all 9 IDs, probabilities, values and counts matched supplied baseline; all probability sums 1, route expectations 72, 158.2, 211.2 (floating-point representation applies).
+Edit inspection: correct test Universe and cloud guard, island, Sky Heart, 3 tree models, Skyglass, Starbloom and Merchant all exist. This is not a full content or collision comparison.

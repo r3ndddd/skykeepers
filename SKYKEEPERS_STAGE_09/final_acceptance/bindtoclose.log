@@ -1,0 +1,5 @@
+2026-12-03 | Real BindToClose: BLOCKED / UNPROVEN.
+On Studio stop, observed in-game last state Cloudwood 0 / Sky Coins 101; later Cloud DataStore returned the earlier snapshot Cloudwood 1 / Sky Coins 96 with lock present. The two shutdown callbacks were not independently observed and causation is not established.
+After lease expired naturally, a new session loaded the old 1/96 state. A controlled player disconnect in that session released its lock; the exact cause of the earlier failure is still unknown.
+shutdown_harness.log: 4 PASS, isolated Lua simulation, not Roblox BindToClose.
+shutdown_race_model.log: deterministic model of a possible ordering; PlayerRemoving removes a session before an asynchronous close completes, while BindToClose tracks remaining sessions. This demonstrates a code-level risk, not the actual runtime ordering.

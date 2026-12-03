@@ -1,0 +1,11 @@
+2026-12-03 | Separate test Universe 10779228953 | iPhone 13 Device Simulator, Portrait
+ScreenOrientation: Sensor. Rendered HUD initially Cloudwood: 0, Sky Coins: 96.
+Before gather server: Cloudwood 0, Skyglass 1, Starbloom 0, Sky Coins 96.
+Automated ProximityPrompt mouse hold returned Success but first server read was unchanged.
+User reported manual hold successful; subsequent server read Cloudwood 1, Skyglass 2, Starbloom 0, Sky Coins 96. Two resources changed across multiple attempts; a one-action delta is not established.
+Before merchant user action: Cloudwood 1, Skyglass 2, Sky Coins 96.
+User reported manual Trade prompt and one Cloudwood sale. Client attributes and HUD afterwards: Cloudwood 0, Skyglass 2, Sky Coins 101; HUD Cloudwood: 0, Sky Coins: 101.
+After Studio stop, Cloud DataStore read twice: Cloudwood 1, Skyglass 2, Sky Coins 96, lock present. Later read remained unchanged; this sale was not confirmed saved.
+After lease expired naturally, a new Play session for the same account loaded Cloudwood 1, Skyglass 2, Sky Coins 96: the prior sale was absent. A controlled player disconnect then released the new lock.
+Device simulator stopped; viewport reset. No physical phone tested.
+360x800, 768x1024, 1920x1080 and reloaded mobile HUD: NOT TESTED in this run.

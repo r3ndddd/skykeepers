@@ -1,0 +1,3 @@
+2026-12-03 | BLOCKED
+Two independent Roblox servers against a common synthetic DataStore key were not started. The previous sequential real-DataStore owner-conflict harness is not evidence of concurrent independent servers.
+Roblox MCP permission guidance prohibits using Open Cloud as an alternative to bypass or replace the DataStoreService MCP access path; no credentials or user profiles were exported to an external process.

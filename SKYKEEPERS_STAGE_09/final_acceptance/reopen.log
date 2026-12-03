@@ -1,0 +1,4 @@
+2026-12-03 | BLOCKED / NOT TESTED
+The account test profile retained a lock following Studio stop and the cloud snapshot did not include the last confirmed sale. The lock was not cleared manually.
+After natural lease expiration the same account started a new Studio Play session and loaded the old 1 Cloudwood / 2 Skyglass / 96 SC snapshot, not the post-sale 0/2/101. A controlled disconnect released the new lock.
+Save, close and reopen of the project file were not completed in this run; previous 27 November results are recorded separately.

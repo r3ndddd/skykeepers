@@ -1,0 +1,2 @@
+OBSERVED MODEL: PlayerRemoving save is in flight, BindToClose would track 0 active sessions
+RISK CONFIRMED IN MODEL: shutdown coordinator cannot wait for this in-flight operation

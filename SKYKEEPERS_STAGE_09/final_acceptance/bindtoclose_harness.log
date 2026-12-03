@@ -1,0 +1,6 @@
+PASS pending save is observed
+PASS close waits for pending save
+PASS mutation rejected during save/close
+PASS final snapshot saved and lock released
+EVENTS write-complete,save-waiting,close-enter,write-complete,write-complete,close-complete
+TOTAL 4 PASS / 0 FAIL; HARNESS ONLY: no Roblox BindToClose invoked

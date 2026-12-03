@@ -1,0 +1,4 @@
+2026-12-03 | luau CLI, isolated mock dependencies
+integrated_failures.log: 29 PASS, 0 FAIL, including failed load, budget error, write failure, repeated callback, uncertain committed result, stale owner, closing during save, and rejection of unknown schema.
+No deliberate corruption, timeout, or forced failure was applied to the real cloud profile.
+See stage09_failure.log for complete per-case output. These results do not prove cloud outage behavior.

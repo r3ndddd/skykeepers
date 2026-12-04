@@ -1,5 +1,9 @@
 # Stage 0.9 — проверка Draft PR, 04.12.2026
 
+## Дополнение: mobile closure
+
+Сборка кода `08c13d2ac2e9ea3d7cc0db46ab9269cdc6a0f10f`: пользователь в эмуляторе iPhone 13 выполнил Gather, Trade, Sell 1 Skyglass и Sell All Starbloom. Серверные изменения 0→1 Skyglass, затем 1→0 и 20→32 SC, затем Starbloom 1→0 и 32→62 SC; HUD обновился. После штатного закрытия отдельный тестовый Cloud показал 62 SC, revision 12 и свободный lock. Автосохранение произошло до Stop. Galaxy A06: HUD и окно торговца визуально помещаются, touch не проверен. Два независимых сервера не доступны: по-прежнему только один серверный контекст Studio, новых средств безопасного запуска пары нет. Stage PARTIAL, критическая ошибка OPEN, merge NO и production NO. Подробнее — `STAGE_09_HARDENING_RESULTS.md` и `STAGE_09_DURABILITY_DESIGN_TASK.md`.
+
 Статус **PARTIAL**, дефект **OPEN**. [Draft PR #1](https://github.com/r3ndddd/skykeepers/pull/1). Проверка только Universe `10779228953` и тестового DataStore `SK09_SHUTDOWN_HOTFIX_V1`.
 
 ## Результаты по проверкам

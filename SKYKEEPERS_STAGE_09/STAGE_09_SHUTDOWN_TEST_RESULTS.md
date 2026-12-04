@@ -1,5 +1,11 @@
 # Stage 0.9 — результаты shutdown hotfix
 
+## Текущая сборка e149783, версия Place 11
+
+Реальный Cloud/Studio: PlayerRemoving в ходе быстрого Stop и затем BindToClose дождался записи rev 7; в отдельном тесте PlayerRemoving закончил запись rev 9 до BindToClose. Независимое чтение Cloud и повторный вход подтвердили 0 Cloudwood / 15 SC, затем 0 / 20 SC; lock освобождён. События: `current_build_cloud_run1.log` и `current_build_cloud_run2.log`. Продажи LOCAL_ONLY до подтверждения записи. В реальном двухклиентском тесте также наблюдался успешный autosave rev 5 (`current_build_two_clients.log`); облачное чтение до shutdown показало его содержимое и активный lock.
+
+Расширенный fault injection для текущего `PlayerDataService` — 3/3 MOCK PASS в `late_autosave_close.luau`: ровно одно освобождение после позднего autosave, сохранение timeout/неуспеха при ошибке и отказ устаревшего владельца. Два независимых сервера и настоящая ошибка облака не воспроизведены. Полные результаты и ограничения — `STAGE_09_HARDENING_RESULTS.md`.
+
 Источник локальных результатов — `hotfix_regression.log`; трассы — `shutdown_coordinator_hotfix.log`, `hotfix_studio_trace_run1.log`, `hotfix_studio_trace_run2.log` и `hotfix_two_client_trace.log`. Mock-записи не являются Cloud. Таблицы фиксируют отдельные проверки, а не число уникальных строк лога.
 
 | Проверка | Ожидается | Наблюдается | Статус |

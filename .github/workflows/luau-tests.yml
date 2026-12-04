@@ -1,0 +1,31 @@
+name: Luau offline tests
+on:
+  push:
+    branches: [main, 'fix/stage09-shutdown-persistence']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-tests:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Fetch and verify Luau 0.746
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'luau-0.746.zip'
+          Invoke-WebRequest -Uri 'https://github.com/luau-lang/luau/releases/download/0.746/luau-windows.zip' -OutFile $zip
+          $expected = 'E149FDB4FE78A52CE457FBD40741484EAAB1DBF9907E7F878C6D8A9A3DAC2DDD'
+          if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $expected) { throw 'Luau archive checksum mismatch' }
+          Expand-Archive -LiteralPath $zip -DestinationPath (Join-Path $env:RUNNER_TEMP 'luau')
+      - name: Run local suites
+        shell: pwsh
+        run: ./SKYKEEPERS_STAGE_09/tests/run_ci.ps1 -Luau (Join-Path $env:RUNNER_TEMP 'luau/luau.exe')
+      - name: Analyze standalone hotfix modules
+        shell: pwsh
+        run: |
+          & (Join-Path $env:RUNNER_TEMP 'luau/luau-analyze.exe') SKYKEEPERS_STAGE_09/src/server/PlayerDataService.luau SKYKEEPERS_STAGE_09/src/server/ShutdownCoordinator.luau SKYKEEPERS_STAGE_09/prototype/ProfileCore.luau SKYKEEPERS_STAGE_09/tests/shutdown_coordinator.luau
+          if ($LASTEXITCODE -ne 0) { throw "luau-analyze exited $LASTEXITCODE" }

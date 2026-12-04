@@ -9,37 +9,42 @@ local zone="WhisperingMeadows"
 assert(Drop.validate(Catalog.Zones[zone].drops,Catalog.ById,zone),"invalid zone drops")
 local notice=Instance.new("RemoteEvent");notice.Name="SK_Stage07_Notice";notice.Parent=ReplicatedStorage
 local inventory=require(script.Parent.SessionInventory)
+local ShutdownCoordinator=require(script.Parent.ShutdownCoordinator)
+local diagnostics=require(script.Parent.ShutdownDiagnostics)
+local coordinator=ShutdownCoordinator.new(inventory.data,task.spawn,task.wait,os.clock,diagnostics.emit)
 local metrics=Instance.new("Folder");metrics.Name="SK_Stage07_Metrics";metrics.Parent=game:GetService("ServerStorage")
 local function updateMetrics() local n=0 for _ in pairs(inventory.sessions) do n+=1 end metrics:SetAttribute("ActiveSessions",n) end
 local function initialize(player)
  local ok=inventory.data:load(player)
  if not ok then if player.Parent==Players then player:Kick("Не удалось загрузить профиль. Попробуйте снова.") end;return end
- if player.Parent~=Players then inventory.data:close(player);return end
- if not inventory:join(player) then inventory.data:close(player);return end
+ if player.Parent~=Players then coordinator:request(player,'load-after-departure');return end
+ if not inventory:join(player) then coordinator:request(player,'join-failed');return end
  local profile=inventory:snapshot(player)
  for id in pairs(Catalog.ById) do player:SetAttribute("SK07_"..id,profile.Inventory[id]) end
  player:SetAttribute("SK08_SkyCoins",profile.SkyCoins)
  updateMetrics()
 end
 Players.PlayerAdded:Connect(function(player) task.spawn(initialize,player) end)
-Players.PlayerRemoving:Connect(function(player) inventory:leave(player);updateMetrics();inventory.data:close(player) end)
+Players.PlayerRemoving:Connect(function(player)
+ local op=coordinator:request(player,'PlayerRemoving')
+ inventory:leave(player);updateMetrics()
+ local ok,status=coordinator:waitFor(op,os.clock()+25)
+ if not ok then warn('[SK09_SHUTDOWN] PlayerRemoving '..status) end
+end)
 for _,player in Players:GetPlayers() do task.spawn(initialize,player) end
 task.spawn(function()
  while true do
   task.wait(180)
   for player in pairs(inventory.sessions) do task.spawn(function()
-   if not inventory.data:save(player,false) and player.Parent==Players then player:Kick("Не удалось сохранить профиль. Попробуйте снова.") end
+   local ok,reason=inventory.data:save(player,false)
+   if not ok and reason~='inactive' and player.Parent==Players then player:Kick("Не удалось сохранить профиль. Попробуйте снова.") end
   end) end
  end
 end)
 game:BindToClose(function()
- local pending=0
- for player in pairs(inventory.sessions) do
-  inventory:leave(player);pending+=1
-  task.spawn(function() inventory.data:close(player);pending-=1 end)
- end
- local deadline=os.clock()+25
- while pending>0 and os.clock()<deadline do task.wait(.1) end
+ local players={};for player in pairs(inventory.sessions) do table.insert(players,player) end
+ local status=coordinator:shutdown(players,25)
+ if status~='SUCCEEDED' then warn('[SK09_SHUTDOWN] BindToClose '..status) end
 end)
 local nodes={}
 for _,node in island:WaitForChild("Resources"):GetChildren() do if node:IsA("Model") then nodes[node]=true end end

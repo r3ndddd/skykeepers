@@ -1,0 +1,10 @@
+[SK09_SHUTDOWN] run=f22a5d1c-0402-415b-a3b6-ea4a5f4c54bb event=PROFILE_LOAD_STARTED profile=25605c71-6e85-429a-a0cf-5be3d379c0b6 revision=- owner=25605c71-6e85-429a-a0cf-5be3d379c0b6 reason=load status=PENDING time=2621.294
+[SK09_SHUTDOWN] run=f22a5d1c-0402-415b-a3b6-ea4a5f4c54bb event=PROFILE_LOAD_SUCCEEDED profile=25605c71-6e85-429a-a0cf-5be3d379c0b6 revision=7 owner=25605c71-6e85-429a-a0cf-5be3d379c0b6 reason=load status=SUCCEEDED time=2622.401
+[SK09_SHUTDOWN] run=f22a5d1c-0402-415b-a3b6-ea4a5f4c54bb event=PROFILE_DIRTY profile=25605c71-6e85-429a-a0cf-5be3d379c0b6 revision=8 owner=25605c71-6e85-429a-a0cf-5be3d379c0b6 reason=gather status=LOCAL_ONLY time=2640.123
+[SK09_SHUTDOWN] run=f22a5d1c-0402-415b-a3b6-ea4a5f4c54bb event=PROFILE_DIRTY profile=25605c71-6e85-429a-a0cf-5be3d379c0b6 revision=9 owner=25605c71-6e85-429a-a0cf-5be3d379c0b6 reason=sale status=LOCAL_ONLY time=2687.955
+[SK09_SHUTDOWN] run=f22a5d1c-0402-415b-a3b6-ea4a5f4c54bb event=CLOSE_REQUESTED profile=1 revision=9 owner=25605c71-6e85-429a-a0cf-5be3d379c0b6 reason=PlayerRemoving status=PENDING time=2718.603
+[SK09_SHUTDOWN] run=f22a5d1c-0402-415b-a3b6-ea4a5f4c54bb event=FINAL_SAVE_STARTED profile=1 revision=9 owner=25605c71-6e85-429a-a0cf-5be3d379c0b6 reason=PlayerRemoving status=PENDING time=2718.603
+[SK09_SHUTDOWN] run=f22a5d1c-0402-415b-a3b6-ea4a5f4c54bb event=FINAL_SAVE_SUCCEEDED profile=1 revision=9 owner=25605c71-6e85-429a-a0cf-5be3d379c0b6 reason=PlayerRemoving status=SUCCEEDED time=2719.385
+[SK09_SHUTDOWN] run=f22a5d1c-0402-415b-a3b6-ea4a5f4c54bb event=LOCK_RELEASED profile=1 revision=9 owner=25605c71-6e85-429a-a0cf-5be3d379c0b6 reason=PlayerRemoving status=SUCCEEDED time=2719.386
+[SK09_SHUTDOWN] run=f22a5d1c-0402-415b-a3b6-ea4a5f4c54bb event=SHUTDOWN_STARTED profile=0 revision=- owner=- reason=server status=PENDING time=2733.791
+[SK09_SHUTDOWN] run=f22a5d1c-0402-415b-a3b6-ea4a5f4c54bb event=SHUTDOWN_COMPLETED profile=0 revision=- owner=- reason=server status=SUCCEEDED time=2733.791

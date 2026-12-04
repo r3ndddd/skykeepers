@@ -1,0 +1,274 @@
+=== SKYKEEPERS_STAGE_09/tests/profile_core.luau ===
+PASS new profile
+PASS first acquire
+PASS conflict
+PASS short lease rejected
+PASS expired lock recovered
+PASS stale owner cannot save
+PASS expired owner cannot save
+PASS save and release
+PASS snapshot detached
+PASS reload
+PASS negative rejected
+PASS nan rejected
+PASS infinity rejected
+PASS unknown resource rejected
+PASS future schema rejected
+PASS missing field rejected
+PASS corrupt record not replaced
+TOTAL 17 PASS / 0 FAIL
+EXIT 0
+=== SKYKEEPERS_STAGE_09/tests/service.luau ===
+PASS transient load retries
+PASS same user cannot load twice
+PASS second owner denied
+PASS mark dirty
+PASS save
+PASS release
+PASS new session loads state
+PASS failed final save blocks session
+PASS failed save leaves last snapshot
+PASS blocked session cannot mark dirty
+PASS failed load creates no session
+PASS expired lock recovered
+TOTAL 12 PASS / 0 FAIL
+EXIT 0
+=== SKYKEEPERS_STAGE_09/tests/service_concurrency.luau ===
+PASS load paused
+PASS departure cancels loading
+PASS same identity blocked while load pending
+PASS late load releases and never activates
+PASS save pauses
+PASS concurrent save rejected
+PASS snapshot completes
+PASS later change remains dirty
+PASS next save persists change
+PASS replacement after expiry
+PASS old owner blocks after lock lost
+TOTAL 11 PASS / 0 FAIL
+EXIT 0
+=== SKYKEEPERS_STAGE_09/tests/mock_failures.luau ===
+PASS failed write leaves old profile untouched
+PASS write retry saves consistent sale
+PASS same key reloads saved values
+PASS competing server cannot acquire
+PASS stale writer cannot change state
+PASS load failure does not create empty profile
+TOTAL 6 PASS / 0 FAIL
+EXIT 0
+=== SKYKEEPERS_STAGE_09/tests/integrated_mock.luau ===
+PASS gather denied before load
+PASS sell denied before load
+PASS load then join
+PASS server gather
+PASS second server reward
+PASS atomic sale 1 to 5
+PASS duplicate sale denied
+PASS snapshot cannot mutate profile
+PASS concurrent server locked
+PASS second player isolated
+PASS save consistent pair
+PASS close releases
+PASS same userid reconnect
+PASS expired lease blocks awards and sales
+PASS blocked cannot save
+PASS load failure blocks profile
+PASS corrupt data not overwritten
+TOTAL 17 PASS / 0 FAIL
+EXIT 0
+=== SKYKEEPERS_STAGE_09/tests/integrated_failures.luau ===
+PASS repeated UpdateAsync callback acquisition
+PASS reward before save
+PASS failed write retry 1
+PASS failed write retry 2
+PASS failed write blocks future award
+PASS failed write does not replace data
+PASS budget exhaustion rejects without store call
+PASS load in flight
+PASS exit while loading waits
+PASS late load released
+PASS exit during loading confirms release
+PASS saving player loaded
+PASS saving player award
+PASS action denied while saving
+PASS exit waits for save
+PASS in-flight save completes
+PASS closing blocks new actions
+PASS final save releases lock
+PASS load stale-owner fixture
+PASS award stale-owner fixture
+PASS confirmed lock loss blocks save
+PASS confirmed lock loss blocks awards
+PASS other owner data remains intact
+PASS failed load preserves existing data
+PASS unknown migration rejected without overwrite
+PASS uncertain write fixture load
+PASS uncertain write fixture award
+PASS committed write can lose response
+PASS retry applies snapshot once
+PASS budget exception fails closed without uncaught error
+TOTAL 30 PASS / 0 FAIL
+EXIT 0
+=== SKYKEEPERS_STAGE_09/tests/shutdown_coordinator.luau ===
+PASS A removal completes before shutdown
+TRACE case=A removal completes before shutdown profile=test-1 initial=0/0 state=RELEASED revision=- cloudRevision=0 owner=owner-1 lock=false cloud=0/0 writes=2 events=CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED,SHUTDOWN_STARTED:PENDING,SHUTDOWN_COMPLETED:SUCCEEDED
+PASS B shutdown waits already running removal
+TRACE case=B shutdown waits already running removal profile=test-1 initial=0/0 state=RELEASED revision=- cloudRevision=0 owner=owner-1 lock=false cloud=0/0 writes=2 events=CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,SHUTDOWN_STARTED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED,SHUTDOWN_COMPLETED:SUCCEEDED
+PASS C removal joins shutdown request
+TRACE case=C removal joins shutdown request profile=test-1 initial=0/0 state=RELEASED revision=- cloudRevision=0 owner=owner-1 lock=false cloud=0/0 writes=2 events=SHUTDOWN_STARTED:PENDING,CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,CLOSE_JOINED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED,SHUTDOWN_COMPLETED:SUCCEEDED
+PASS D autosave followed by final snapshot
+TRACE case=D autosave followed by final snapshot profile=test-1 initial=0/0 state=RELEASED revision=- cloudRevision=1 owner=owner-1 lock=false cloud=1/0 writes=3 events=CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED
+PASS E duplicate close joins once
+TRACE case=E duplicate close joins once profile=test-1 initial=0/0 state=RELEASED revision=- cloudRevision=0 owner=owner-1 lock=false cloud=0/0 writes=2 events=CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,CLOSE_JOINED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED
+PASS F delayed update tracked
+TRACE case=F delayed update tracked profile=test-1 initial=0/0 state=RELEASED revision=- cloudRevision=0 owner=owner-1 lock=false cloud=0/0 writes=2 events=CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED
+PASS G write errors remain failures
+TRACE case=G write errors remain failures profile=test-1 initial=0/0 state=BLOCKED revision=0 cloudRevision=0 owner=owner-1 lock=true cloud=0/0 writes=1 events=CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,FINAL_SAVE_FAILED:FAILED_OR_UNCERTAIN
+PASS H lost acknowledgement is not success
+TRACE case=H lost acknowledgement is not success profile=test-1 initial=0/0 state=BLOCKED revision=1 cloudRevision=1 owner=owner-1 lock=false cloud=1/0 writes=2 events=CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,FINAL_SAVE_FAILED:FAILED_OR_UNCERTAIN
+PASS I sale before closing is saved together
+TRACE case=I sale before closing is saved together profile=test-1 initial=0/0 state=RELEASED revision=- cloudRevision=2 owner=owner-1 lock=false cloud=0/5 writes=2 events=CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED
+PASS J sale after close start rejected
+TRACE case=J sale after close start rejected profile=test-1 initial=0/0 state=RELEASED revision=- cloudRevision=1 owner=owner-1 lock=false cloud=1/0 writes=2 events=CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED
+PASS K multiple players close independently
+TRACE case=K multiple players close independently profile=test-1 initial=0/0 state=RELEASED revision=- cloudRevision=1 owner=owner-1 lock=false cloud=1/0 writes=4 events=SHUTDOWN_STARTED:PENDING,CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED,CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED,SHUTDOWN_COMPLETED:SUCCEEDED
+TRACE case=K multiple players close independently profile=test-2 initial=0/0 state=RELEASED revision=- cloudRevision=0 owner=owner-2 lock=false cloud=0/0 writes=4 events=SHUTDOWN_STARTED:PENDING,CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED,CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,FINAL_SAVE_SUCCEEDED:SUCCEEDED,LOCK_RELEASED:SUCCEEDED,SHUTDOWN_COMPLETED:SUCCEEDED
+PASS L deadline reports uncertain
+TRACE case=L deadline reports uncertain profile=test-1 initial=0/0 state=CLOSING revision=0 cloudRevision=0 owner=owner-1 lock=true cloud=0/0 writes=1 events=CLOSE_REQUESTED:PENDING,FINAL_SAVE_STARTED:PENDING,SHUTDOWN_STARTED:PENDING,SHUTDOWN_TIMEOUT:TIMEOUT_UNCERTAIN
+PASS stale revision is rejected
+TOTAL 13 PASS 13 FAIL 0
+EXIT 0
+=== SKYKEEPERS_STAGE_08/tests/economy.luau ===
+PASS one Cloudwood +5
+PASS two Cloudwood +10
+PASS Skyglass +12
+PASS Starbloom +30
+PASS all catalog prices
+PASS insufficient leaves state untouched
+PASS zero negative fractional too large NaN and infinities
+PASS unknown resource
+PASS client price argument is not used by core
+PASS replayed request cannot double sell
+PASS failed request id cannot later be replayed
+PASS sequential claims to last item
+PASS player leaves before operation
+PASS player not live or merchant too far
+PASS sell all actual owned count
+PASS sell all empty
+PASS balance overflow denied atomically
+PASS balance and inventory isolation
+PASS fresh session resets coins and request ids
+PASS invalid ids and request size
+PASS corrupted inventory or balance refused
+PASS replay storage limit does not alter state
+TOTAL 22 PASS 22 FAIL 0
+EXIT 0
+=== SKYKEEPERS_STAGE_07/tests/stage07.luau ===
+PASS WhisperingMeadows contributions, sum, route
+PASS StormTemple contributions, sum, route
+PASS CrystalRuins contributions, sum, route
+PASS nine resources and five unassigned rarity tiers
+PASS inventory accepts each approved resource independently
+PASS CDF boundary and random validation
+PASS unknown zone
+PASS empty table
+PASS probability totals below and above 1
+PASS negative probability
+PASS wrong types, NaN and Infinity
+PASS unknown resource and hole
+PASS concurrent claims: one award
+PASS replay and cooldown
+PASS distance and nonexistent node
+PASS removed node and player disconnect
+PASS invalid zone registration
+PASS inventory invalid ids amounts and overflow
+PASS player isolation and fresh reconnect
+PASS NaN Infinity and wrong argument types
+SIM WhisperingMeadows Cloudwood n=100000 count=70038 observed=0.70038 expected=0.70000 tolerance=0.00600
+SIM WhisperingMeadows Skyglass n=100000 count=25051 observed=0.25051 expected=0.25000 tolerance=0.00600
+SIM WhisperingMeadows Starbloom n=100000 count=4911 observed=0.04911 expected=0.05000 tolerance=0.00600
+PASS simulation WhisperingMeadows
+SIM StormTemple StormEssence n=100000 count=59938 observed=0.59938 expected=0.60000 tolerance=0.00600
+SIM StormTemple CelestialOre n=100000 count=38113 observed=0.38113 expected=0.38000 tolerance=0.00600
+SIM StormTemple TempestCore n=100000 count=1949 observed=0.01949 expected=0.02000 tolerance=0.00600
+PASS simulation StormTemple
+SIM CrystalRuins Mistwood n=100000 count=54929 observed=0.54929 expected=0.55000 tolerance=0.00600
+SIM CrystalRuins Moonstone n=100000 count=40160 observed=0.40160 expected=0.40000 tolerance=0.00600
+SIM CrystalRuins AncientBark n=100000 count=4911 observed=0.04911 expected=0.05000 tolerance=0.00600
+PASS simulation CrystalRuins
+TOTAL 23 PASS 23 FAIL 0
+EXIT 0
+=== SKYKEEPERS_STAGE_06/tests/negative_gameplay.luau ===
+PASS double_collection
+PASS two_requests_same_tree
+PASS out_of_range
+PASS absent_resource
+PASS removed_resource
+PASS during_regrowth
+PASS missing_player
+PASS invalid_resource_id
+PASS negative_award
+PASS zero_award
+PASS huge_award
+PASS numeric_overflow
+PASS reconnect_new_session
+PASS leave_before_commit
+PASS replay_old_request
+PASS rate_limit
+PASS nan_infinity
+TOTAL 17 PASS 17 FAIL 0
+EXIT 0
+=== SKYKEEPERS_LUAU_PIPELINE/run_tests.luau ===
+[STAGE04][PASS] Whispering Meadows contribution 1
+[STAGE04][PASS] Whispering Meadows contribution 2
+[STAGE04][PASS] Whispering Meadows contribution 3
+[STAGE04][PASS] Whispering Meadows probability sum
+[STAGE04][PASS] Whispering Meadows independent expectation
+[STAGE04][PASS] Whispering Meadows route
+[STAGE04][PASS] Crystal Ruins contribution 1
+[STAGE04][PASS] Crystal Ruins contribution 2
+[STAGE04][PASS] Crystal Ruins contribution 3
+[STAGE04][PASS] Crystal Ruins probability sum
+[STAGE04][PASS] Crystal Ruins independent expectation
+[STAGE04][PASS] Crystal Ruins route
+[STAGE04][PASS] Storm Temple contribution 1
+[STAGE04][PASS] Storm Temple contribution 2
+[STAGE04][PASS] Storm Temple contribution 3
+[STAGE04][PASS] Storm Temple probability sum
+[STAGE04][PASS] Storm Temple independent expectation
+[STAGE04][PASS] Storm Temple route
+[STAGE04][PASS] empty drops
+[STAGE04][PASS] sum above one
+[STAGE04][PASS] sum below one
+[STAGE04][PASS] negative price
+[STAGE04][PASS] negative probability
+[STAGE04][PASS] wrong container type
+[STAGE04][PASS] wrong row type
+[STAGE04][PASS] wrong probability type
+[STAGE04][PASS] wrong price type
+[STAGE04][PASS] missing probability
+[STAGE04][PASS] missing price
+[STAGE04][PASS] NaN probability
+[STAGE04][PASS] NaN price
+[STAGE04][PASS] infinite probability
+[STAGE04][PASS] infinite price
+[STAGE04][PASS] negative infinity
+[STAGE04][PASS] sparse array
+[STAGE04][PASS] dictionary keys
+[STAGE04][PASS] outside tolerance
+[STAGE04][PASS] nil drops
+[STAGE04][PASS] inside tolerance
+[STAGE04][PASS] zero price and probability
+[STAGE04][PASS] zero gathers
+[STAGE04][PASS] invalid count -1
+[STAGE04][PASS] invalid count 0.5
+[STAGE04][PASS] invalid count inf
+[STAGE04][PASS] invalid count nan
+[STAGE04][PASS] invalid count 9
+[STAGE04][PASS] invalid expectation -1
+[STAGE04][PASS] invalid expectation inf
+[STAGE04][PASS] invalid expectation nan
+[STAGE04][PASS] invalid expectation 8
+[STAGE04][PASS] route overflow
+[STAGE04][SUMMARY] 51 run, 51 passed, 0 failed
+EXIT 0

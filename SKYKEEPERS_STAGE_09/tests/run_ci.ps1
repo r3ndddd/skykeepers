@@ -8,6 +8,8 @@ $tests = @(
   @{ Path = 'SKYKEEPERS_STAGE_09/tests/integrated_mock.luau'; Count = 17 },
   @{ Path = 'SKYKEEPERS_STAGE_09/tests/integrated_failures.luau'; Count = 30 },
   @{ Path = 'SKYKEEPERS_STAGE_09/tests/shutdown_coordinator.luau'; Count = 13 },
+  @{ Path = 'SKYKEEPERS_STAGE_09/tests/late_autosave_close.luau'; Count = 2 },
+  @{ Path = 'SKYKEEPERS_STAGE_09/tests/hardening_integration.luau'; Count = 2 },
   @{ Path = 'SKYKEEPERS_STAGE_08/tests/economy.luau'; Count = 22 },
   @{ Path = 'SKYKEEPERS_STAGE_07/tests/stage07.luau'; Count = 23 },
   @{ Path = 'SKYKEEPERS_STAGE_06/tests/negative_gameplay.luau'; Count = 17 },
@@ -25,4 +27,4 @@ foreach ($test in $tests) {
     throw "Unexpected test output for $($test.Path): expected $($test.Count) PASS, got $passCount"
   }
 }
-Write-Host 'CI: 219 expected local checks passed. Historical suites use historical source files.'
+Write-Host 'CI: 223 expected local checks passed. Historical suites use historical source files.'

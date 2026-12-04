@@ -27,5 +27,5 @@ jobs:
       - name: Analyze standalone hotfix modules
         shell: pwsh
         run: |
-          & (Join-Path $env:RUNNER_TEMP 'luau/luau-analyze.exe') SKYKEEPERS_STAGE_09/src/server/PlayerDataService.luau SKYKEEPERS_STAGE_09/src/server/ShutdownCoordinator.luau SKYKEEPERS_STAGE_09/prototype/ProfileCore.luau SKYKEEPERS_STAGE_09/tests/shutdown_coordinator.luau
+          & (Join-Path $env:RUNNER_TEMP 'luau/luau-analyze.exe') SKYKEEPERS_STAGE_09/src/server/PlayerDataService.luau SKYKEEPERS_STAGE_09/src/server/ShutdownCoordinator.luau SKYKEEPERS_STAGE_09/prototype/ProfileCore.luau SKYKEEPERS_STAGE_09/tests/shutdown_coordinator.luau SKYKEEPERS_STAGE_09/tests/late_autosave_close.luau SKYKEEPERS_STAGE_09/tests/hardening_integration.luau
           if ($LASTEXITCODE -ne 0) { throw "luau-analyze exited $LASTEXITCODE" }

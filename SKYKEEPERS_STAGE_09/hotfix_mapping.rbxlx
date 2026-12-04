@@ -281,7 +281,21 @@ function Service:save(player,release)
  if not ok or not record then s.state="BLOCKED";if not release then self:_trace('AUTOSAVE_FAILED',s,'autosave','FAILED_OR_UNCERTAIN') end;return false,"save-failed-or-lock-lost" end
  s.savedRevision=revision
  if not release then self:_trace('AUTOSAVE_SUCCEEDED',s,'autosave','SUCCEEDED') end
- if release then s.state="RELEASED";outcomes[self][player]=true;states[self][player]=nil else s.expires=record.Lock.ExpiresAt;s.state=s.closeRequested and "CLOSING" or "ACTIVE" end
+ if release then
+  s.state="RELEASED";outcomes[self][player]=true;states[self][player]=nil
+ else
+  s.expires=record.Lock.ExpiresAt;s.state=s.closeRequested and "CLOSING" or "ACTIVE"
+  -- A close that timed out cannot report success retroactively. If this
+  -- in-flight autosave eventually finishes, nevertheless release its lock
+  -- with the same snapshot rather than retaining the departed session.
+  if s.closeTimedOut then
+   self:_trace('FINAL_SAVE_STARTED',s,'late-autosave','PENDING')
+   local released,reason=self:save(player,true)
+   self:_trace(released and 'FINAL_SAVE_SUCCEEDED' or 'FINAL_SAVE_FAILED',s,'late-autosave',released and 'SUCCEEDED' or 'FAILED_OR_UNCERTAIN')
+   if released then self:_trace('LOCK_RELEASED',s,'late-autosave','SUCCEEDED') end
+   if not released then return false,reason end
+  end
+ end
  return true
 end
 function Service:beginClose(player)
@@ -306,7 +320,7 @@ function Service:close(player)
  if s.state=="SAVING" then
   s.closeRequested=true
   for _=1,250 do if s.state~="SAVING" then break end;self.wait(.1) end
-  if s.state=="SAVING" then s.closeDone=true;s.closeResult=false;return false,"save-timeout-uncertain" end
+  if s.state=="SAVING" then s.closeTimedOut=true;s.closeDone=true;s.closeResult=false;return false,"save-timeout-uncertain" end
  end
  if s.state=="ACTIVE" then s.state="CLOSING" end
  if s.state=="CLOSING" then local ok,reason=self:save(player,true);s.closeDone=true;s.closeResult=ok;return ok,reason end
